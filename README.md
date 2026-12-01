@@ -6,24 +6,24 @@
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
 
 
-# workshop-user-experience
+# Taller de experiencia de usuario para una aplicación con IA
 
-### Team Tier contributors
+### Team Tier Colaboradores.
 * Jose Daniel Pabon Villanueva 
 * Francisco Javier Salgado Hernandez
 * Diego Alejandro Agudelo Torres
 * Esnaider Andrey Muñoz Velez
 
-We Create the Prototype, the user experience's, this a ChatBot For WhatsApp.
+Creamos el prototipo y la experiencia de usuario para este chatbot de WhatsApp.
 
 ---
-### WEEK 1
+### SEMANA 1
 
-# TYR — Intelligence with character
+# TYR — Inteligencia con carácter.
 
 Prototipo de interfaz de chat en un solo archivo (`index.html`) con estilo oscuro metálico, detalles en cian y esmeralda, y fuentes `Cinzel` y `Sora`. Incluye burbuja flotante, panel de conversación, fondo tipo WhatsApp Web y barra para cambiar estados.
 
-## which includes
+## Lo cual incluye:
 
 * **Estados del chat:** Maneja `empty`, `loading`, `response` y `error` junto con el historial de mensajes y un espacio listo para conectar una función de IA más adelante.
 * **Barra de pruebas:** Permite mostrar u ocultar `#devSwitcher` para ver la pantalla limpia o cambiar estados manualmente.
@@ -32,7 +32,7 @@ Prototipo de interfaz de chat en un solo archivo (`index.html`) con estilo oscur
 * **Código en un archivo:** Organiza el JavaScript en bloques separados para estado, simulación, vista y eventos dentro de `index.html`.
 ---
 
-### WEEK 2
+### SEMANA 2
 
 
 

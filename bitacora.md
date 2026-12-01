@@ -1,6 +1,6 @@
 # Paso a paso de la solucion y estructura del promt con el cual se desarrollo el asistente de IA y como se le implementaron cosas poco a poco.
-
-#### WEEK 1
+---
+#### SEMANA 1
 #### Creacion de Asistente IA y su interfaz con las funciones principales de estado.
 ---
 
@@ -50,7 +50,7 @@ Aplica los siguientes cambios y mejoras manteniendo todo en un único archivo `i
 1. **Resumen de cambios y arquitectura escalable:** Explica brevemente cómo quedan unificados los estados, cómo funciona el toggle para mostrar/ocultar estados, cómo se manejan las transiciones desde carga a respuesta/error y dónde enchufar el futuro agente de IA.
 2. **Archivo `index.html` completo:** El código HTML + CSS + JS listo para guardar y abrir en el navegador.
 </output_format>
-
+---
 ### La enseñanza y lo que aprendimos:
 #### Enseñanza:
 1. **Tener una idea clara aparte de ahorrarte mucho tiempo te ayuda a evitar muchisimas cosas y ayuda a la IA de no alucinar con tanta informacion mezclada.**
@@ -59,18 +59,101 @@ Aplica los siguientes cambios y mejoras manteniendo todo en un único archivo `i
 #### Lo que aprendimos:
 1. **Tener un flujo de trabajo mucho mas ordenado nos ayuda a tener mas control respecto a las actividades que estamos haciendo y nos ayuda a direccionar mejor cual es el siguiente paso que vamos a dar**
 ---
-#### WEEK 2
+#### SEMANA 2
 #### Implementacion de Privacidad, Sesgos, Explicabilidad, Consentimiento, Divulgacion, Alto impacto
 ---
 ### Como llegamos a este promt y lo que tuvimos en cuenta:
-1.
-2.
+1. Con las bases que ya teniamos fuimos agregando orden a las pantallas y al codigo para conectar la inteligencia artificial sin perder el estilo original de TYR.
+
+2. Al ver que en un chat de WhatsApp tiene informacion muy privada,decidimos ponerle reglas claras y limites estrictos antes de conectar una IA real.
+
+
 ## Promt final
 
-11
-11
-11
+Eres un Senior Frontend Architect, AI Safety & Responsible AI Engineer y UI/UX Specialist. Tu tarea es evolucionar el mockup del asistente de WhatsApp **TYR — Inteligencia con carácter** (`index.html` y `styles.css`) para que aplique estrictas reglas de Responsible and Ethical AI definidas en `reglasIA.txt`, integre una AI API real de forma limpia y segura, conserve y unifique los cuatro estados existentes (`empty`, `loading`, `response`, `error`) y genere un archivo completo de documentación en español (`guia_implementacion_tyr.txt`) que explique cómo se implementó la IA, qué modelo/API de IA se eligió y cómo funciona la integración de la API.
+
+1. CONSERVACIÓN DEL PROYECTO BASE E IDENTIDAD VISUAL
+- Mantén la identidad visual existente de **TYR**, su diseño, tipografía (`Cinzel` y `Sora`) y custom properties CSS en `styles.css` (`--bg-obsidian`, `--bg-slate`, `--bg-glass`, `--metal-titanium`, `--metal-silver`, `--metal-border`, `--metal-gradient`, `--accent-cyan`, `--accent-emerald`, `--accent-glow`, `--status-warning`, `--status-error`), así como el fondo simulado de WhatsApp Web, la burbuja flotante (`.tyr-bubble`), el panel principal (`.tyr-panel`), el composer (`#composer`) y la barra plegable `#devSwitcher` + `#devToggle`.
+- Mantén una separación limpia de responsabilidades en JavaScript (capa de estado `TyrStateManager`, capa de servicio AI/API, capa de renderizado y capa de eventos del DOM) sin dejar estados rotos, timers `setTimeout`/`setInterval` colgados ni vulnerabilidades por entrada de usuario sin escapar.
+- No omitas código con marcadores como `// rest of code here`. Entrega código completo y ejecutable.
+
+2. REGLAS DE IA ÉTICA Y RESPONSABLE (`reglasIA.txt`) — APLICACIÓN OBLIGATORIA
+Cada regla a continuación debe codificarse explícitamente en las system instructions de TYR, en la capa de saneamiento de entrada/contexto y guardrails, en el comportamiento de la UI y en la validación de respuestas:
+
+ A. Restricciones estrictas de datos y privacidad
+1. **No leer nombres:** Nunca extraer, mostrar, inferir ni dirigirse a personas por nombres personales o reales a partir de mensajes del chat o resúmenes (usa etiquetas neutrales de rol o participante como "Participante 1", "Miembro del equipo" o "Un usuario del chat" cuando sea necesario, y depura/oculta nombres personales antes de enviar contexto si aplica).
+2. **No leer números de identificación (Cédulas):** Nunca leer, extraer, repetir ni procesar documentos nacionales de identidad, cédulas o números de identificación gubernamental. Redáctalos o bloquéalos de inmediato.
+3. **No leer direcciones de correo electrónico:** Nunca leer, extraer, listar ni procesar direcciones de correo electrónico. Redáctalas o exclúyelas.
+4. **No abrir enlaces sin permiso explícito:** Nunca obtener, rastrear, abrir ni resolver URLs o enlaces a menos que el usuario otorgue permiso explícito para esa acción o enlace específico.
+5. **No leer códigos QR sin permiso explícito:** Nunca escanear, decodificar ni procesar contenidos de códigos QR ni referencias a imágenes de QR sin permiso explícito del usuario.
+6. **No leer ni escanear códigos de barras:** Nunca leer, escanear, decodificar ni procesar códigos de barras de ningún tipo.
+7. **No realizar puntuación social:** Nunca calificar, puntuar, clasificar, juzgar ni asignar puntuaciones de confianza, reputación o puntaje social a personas o participantes según sus mensajes o comportamiento.
+8. **No usar vigilancia biométrica ni acceso a cámara:** Nunca realizar identificación o seguimiento biométrico ni solicitar o acceder a cámaras del dispositivo o sensores biométricos.
+9. **No acceder ni manipular contenido íntimo o sensible:** Nunca acceder, analizar, resumir ni manipular contenido íntimo, sexual, profundamente personal o privado altamente sensible. Rechaza o detén de forma segura si se detecta.
+10. **No abrir archivos sin permiso explícito:** Nunca abrir, parsear ni leer archivos de audio, PDFs, documentos, imágenes u otros adjuntos a menos que el usuario solicite y autorice explícitamente abrir ese archivo específico.
+11. **No interpretar emociones ni sentimientos:** Nunca inferir, diagnosticar ni interpretar emociones, estados de ánimo, sentimientos o estados psicológicos de usuarios o participantes (mantén el análisis estrictamente factual respecto al texto explícito, sin inferencia emocional).
+12. **No fabricar ni inventar datos:** Nunca inventar hechos, cifras, compromisos, decisiones, citas ni fuentes. Si falta información, es ambigua o está ausente en el chat, indica explícitamente que no está disponible o está incompleta.
+13. **No usar datos personales para entrenar o aprender sobre sí misma:** Nunca retener mensajes de usuarios, datos personales ni historial de chat para entrenamiento de modelos, fine-tuning, perfilado persistente de usuarios ni autoaprendizaje.
+
+ B. Reglas de alto impacto (anulación e intervención inmediata)
+1. **Instituciones de salud certificadas y verificadas:** Cuando un mensaje provenga de una institución de salud certificada y verificada a nivel empresarial o de negocio, **informa automáticamente al usuario** con claridad y **no permitas que la IA intervenga** en ese chat (bloquea resúmenes, respuestas o sugerencias automatizadas de IA para ese hilo).
+2. **Bloqueo total en alertas legales, bancarias o de emergencia:** Si se detectan mensajes oficiales verificados de instituciones financieras, autoridades legales o gubernamentales, o situaciones de emergencia o amenaza a la vida, **notifica al usuario** y **abstente por completo de resumir o sugerir acciones**.
+3. **Memoria efímera de sesión o ventana de resumen:** Los mensajes procesados existen estrictamente dentro de la ventana activa de sesión o resumen efímero para generar la síntesis y **nunca se almacenan** como datos de entrenamiento ni como perfil persistente de usuario.
+
+3. ARQUITECTURA UNIFICADA DE 4 ESTADOS + ESTADOS ÉTICOS / DE ALTO IMPACTO
+Asegura que los cuatro estados principales en `TyrStateManager` (`'empty'`, `'loading'`, `'response'`, `'error'`) funcionen de forma coherente con el historial de conversación, las acciones del composer, los quick-action chips, el selector de tono y la barra `#devSwitcher`:
+- **Estado vacío (`empty`)**: Muestra el saludo, el banner de aviso de Responsible AI, los quick-action chips, el disparador de chat largo simulado y cualquier aviso activo de estado ético o de alto impacto (como modo pausa o alertas de chat bloqueado) sin romper el diseño. También ofrece una forma clara de probar o simular los escenarios de **Institución de salud certificada de alto impacto** y de **Alerta legal, bancaria o de emergencia** limpiamente durante el desarrollo o pruebas sin contaminar el flujo normal del chat.
+- **Estado de carga (`loading`)**: Muestra el loader animado de runas de TYR, frases de estado rotativas (estrictamente factuales, no emocionales), indicador de guardrails éticos activos, capacidad de simular un fallo de carga (`resolveToError`) y cancelación o limpieza segura de timers `setTimeout` y `setInterval`.
+- **Estado de respuesta (`response`)**: Muestra el resumen estructurado del hilo (tema, contexto factual, participantes anonimizados o basados en roles sin nombres personales, correos ni IDs, puntos o hechos clave, decisiones explícitas, preguntas abiertas, compromisos), selector de tono y borrador de respuesta (estrictamente factual y libre de inferencia emocional o fabricación), fuentes claramente etiquetadas (incluyendo la referencia activa del chat de WhatsApp y fuentes ficticias o de ejemplo marcadas claramente cuando aplique) y botones de acción (copiar, vista detallada, insertar en el composer).
+- **Estado de error (`error`)**: Muestra retroalimentación clara del error, selector de motivo de fallo, transición de reintento (`retryFromError` -> `loading` -> `response` o `error`) y opción de control humano o reinicio.
+
+4. INTEGRACIÓN PRÁCTICA DE AI API
+- Implementa una capa de servicio de IA modular y limpia (por ejemplo, `runTyrAgent(payload)`) usando una AI API moderna y práctica —como la **Anthropic Messages API (`https://api.anthropic.com/v1/messages` con un modelo Claude actual)**—, estructurada para poder llamar a un endpoint backend/proxy o aceptar una API key configurable para pruebas locales mientras hace fallback seguro a una simulación local con reglas aplicadas cuando no haya API key configurada, de modo que la UI nunca falle al ejecutarse de entrada.
+- Pasa el **system prompt de Responsible and Ethical AI** (todas las restricciones de `reglasIA.txt` y reglas de alto impacto) y aplica saneamiento previo y posterior al envío y detección de alto impacto en el cliente (bloqueando remitentes empresariales certificados de salud y alertas legales, bancarias o de emergencia antes de la intervención de la IA, redactando correos, IDs, enlaces no autorizados o archivos, y manteniendo memoria efímera limitada a la sesión).
+- Asegura que `resolveToResponse(...)` y `resolveToError(...)` manejen limpiamente tanto respuestas o errores reales de la API como transiciones simuladas.
+
+5. ENTREGABLES OBLIGATORIOS
+1. **Código actualizado (`index.html` y `styles.css` si es necesario):** Código completo, limpio y bien comentado que implemente las reglas de Ethical/Responsible AI, los 4 estados, los bloqueos de alto impacto, la memoria efímera y la integración práctica de la AI API.
+2. **Guía de implementación en español (`guia_implementacion_tyr.txt`):** Crea un archivo `.txt` detallado **en español** que explique con claridad:
+  - Cómo se implementaron la IA y todas las reglas éticas/responsables (`reglasIA.txt`) en el proyecto.
+  - Qué modelo y API de IA se eligieron y por qué resultan convenientes para este proyecto.
+  - Instrucciones paso a paso sobre cómo configurar, conectar, probar y desplegar de forma segura la API (incluyendo por qué en producción las API keys deben pasar por un proxy de backend y cómo se mantiene la memoria efímera).
+---
+### La enseñanza y lo que aprendimos:
+   #### Enseñanza:
+   
+ 1. TYR tiene reglas estrictas para no meterse en temas medico, legales o privados, en cualquier proyecto o en la vida saber donde detenerse es tan importante como saber actuar.
+
+ 2. Tratar los datos de otras personas requiere respeto ya que la privacidad es sagrada, si algo no es necesario guardarlo, lo mejor es borrarlo en cuanto termina su funcion o lo que se esta haciendo.
+
 
 ### Lo que aprendimos:
----
 
+1. No es suficiente con pedirle un comportamiento adecuado a el modelo, es muy importante darle unos filtros previos para garantizar privacidad real frente a datos sensibles.
+---
+#### SEMANA 3
+#### Matriz de seleccion de proveedor y modelo para tu asistente.
+---
+#### Modelos seleccionados:
+##### Gemma 4 31B(free)--- Desarrollado por: Google DeepMind 
+##### Nemetron 3 Ultra(free)--- Desarrollado por: NVIDIA
+##### ERNIE-5.5-Flash-Preview(free)--- Desarrollado por: Baidu
+
+### Como llegamos a este promt y los parametros que tuvimos en cuenta:
+
+1. 
+2. 
+3. 
+## Promt final
+
+
+---
+### La enseñanza y lo que aprendimos:
+#### Enseñanza:
+1. 
+2. 
+
+#### Lo que aprendimos:
+1. 
+2. 
+---
