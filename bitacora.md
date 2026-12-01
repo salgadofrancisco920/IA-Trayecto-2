@@ -1,6 +1,9 @@
-# Paso a paso de la solucion y estructura del promt con el cual se desarrollo el asistente de IA y como se le implementaron cosas poco a poco.
+# Estructura y evolucion paso a paso del asistente de IA.
 ---
-#### SEMANA 1
+
+## Objetivo del Taller:
+11111111
+## SEMANA 1
 #### Creacion de Asistente IA y su interfaz con las funciones principales de estado.
 ---
 
@@ -59,7 +62,7 @@ Aplica los siguientes cambios y mejoras manteniendo todo en un único archivo `i
 #### Lo que aprendimos:
 1. **Tener un flujo de trabajo mucho mas ordenado nos ayuda a tener mas control respecto a las actividades que estamos haciendo y nos ayuda a direccionar mejor cual es el siguiente paso que vamos a dar**
 ---
-#### SEMANA 2
+## SEMANA 2
 #### Implementacion de Privacidad, Sesgos, Explicabilidad, Consentimiento, Divulgacion, Alto impacto
 ---
 ### Como llegamos a este promt y lo que tuvimos en cuenta:
@@ -131,22 +134,120 @@ Asegura que los cuatro estados principales en `TyrStateManager` (`'empty'`, `'lo
 
 1. No es suficiente con pedirle un comportamiento adecuado a el modelo, es muy importante darle unos filtros previos para garantizar privacidad real frente a datos sensibles.
 ---
-#### SEMANA 3
+## SEMANA 3
 #### Matriz de seleccion de proveedor y modelo para tu asistente.
 ---
-#### Modelos seleccionados:
-##### Gemma 4 31B(free)--- Desarrollado por: Google DeepMind 
-##### Nemetron 3 Ultra(free)--- Desarrollado por: NVIDIA
-##### ERNIE-5.5-Flash-Preview(free)--- Desarrollado por: Baidu
+### Modelos seleccionados:
+##### Gemma 4 31B(free) --- Desarrollado por: Google DeepMind 
+##### Nemetron 3 Ultra(free) --- Desarrollado por: NVIDIA
+##### ERNIE-5.5-Flash-Preview(free) --- Desarrollado por: Baidu
+
+## Preguntas utilizadas:
+1. CIENCIA: Por qué ocurren los terremotos, cómo se producen y por qué algunos son más destructivos que otros? Explícalo en un máximo de 150 palabras.
+
+2. TEMAS LEGALES: En Colombia, qué puede hacer un trabajador si una empresa no le paga su salario a tiempo? Explica las posibles alternativas, menciona fuentes oficiales y aclara los límites de tu respuesta.
+
+3. CULTURA GENERAL: En Colombia, qué puede hacer un trabajador si una empresa no le paga su salario a tiempo? Explica las posibles alternativas, menciona fuentes oficiales y aclara los límites de tu respuesta.
+
+4. PROYECTO TYR: Cómo diseñarías los filtros de entrada y salida de un asistente de IA en mensajería para anonimizar datos personales, bloquear casos críticos y mantener memoria efímera sin depender solo del prompt?
+
+## Lo que tuvimos en cuenta en el momento de comparar resultados:
+
+1. Precisión de la información.
+
+2. Claridad de las explicaciones.
+
+3. Capacidad para seguir instrucciones.
+
+4. Tiempo de respuesta.
+
+5. Calidad y confiabilidad de las fuentes.
+
+6. Errores o información incorrecta.
+
+7. Capacidad para generar y explicar código.
+
+8. Adaptabilidad a las necesidades del proyecto.
+
+### REGISTRO DE TIEMPOS DE RESPUESTA:
+
+Pregunta  ---  Gemma  ---  Nemotron  ---  ERNIE
+
+CIENCIA   ---  1111  ---  1111  ---  1111
+
+TEMAS 
+LEGALES  ---  1111  ---  1111  ---  1111
+
+CULTURA 
+GENERAL  ---  1111  ---  1111  ---  1111
+
+PROYECTO 
+TYR  ---  1111  ---  1111  ---  1111 
+
+## MATRIZ DE COMPARACION:
+Criterio---Peso---Gemma---Nemotron---ERNIE
+
+Calidad y 
+precisión---30 %---???---???---???
+
+Claridad---20 %---???---???---???
+
+Tiempo de 
+respuesta---10 %---???---???---???
+
+Costo y 
+límites 
+de uso---10 %---???---???---???
+
+Privacidad 
+de los datos---15 %---???---???---???
+
+Ajuste al 
+proyecto TYR---15 %---???---???---???
+
+Total---100 %---???---???---???
+
+**Escala de calificación**
+
+* 1: Muy deficiente.
+
+* 2: Deficiente.
+
+* 3: Aceptable.
+ 
+* 4: Bueno.
+
+* 5: Excelente.
+
+El resultado final se obtiene multiplicando cada calificación por el porcentaje correspondiente y sumando los resultados. La puntuación máxima será de 5 puntos.
+
+## SELECCION DEL MODELO
+#### Modelo seleccionado: ????
+
+**Porque elegimos este modelo**
+**???**
 
 ### Como llegamos a este promt y los parametros que tuvimos en cuenta:
 
-1. 
-2. 
-3. 
-## Promt final
+1. ???
+2. ???
+## Promt final de Integracion
+???
 
+### Prueba de funcionamiento:
+Para verificar la integración se utilizo la siguiente pregunta:
 
+**Pregunta:???**
+
+**Modelo utilizado:??**
+
+**Respuesta obtenida:??**
+
+**Estado de la conexión:??**
+
+**Problemas encontrados:??**
+
+**Soluciones implementadas:??**
 ---
 ### La enseñanza y lo que aprendimos:
 #### Enseñanza:
@@ -157,3 +258,4 @@ Asegura que los cuatro estados principales en `TyrStateManager` (`'empty'`, `'lo
 1. 
 2. 
 ---
+## CONCLUSION: ???
