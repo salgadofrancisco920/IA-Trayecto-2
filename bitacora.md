@@ -1,8 +1,9 @@
 # Estructura y evolucion paso a paso del asistente de IA.
----
 
-## Objetivo del Taller:
+### Objetivo del Taller:
 11111111
+
+---
 ## SEMANA 1
 #### Creacion de Asistente IA y su interfaz con las funciones principales de estado.
 ---
@@ -141,8 +142,9 @@ Asegura que los cuatro estados principales en `TyrStateManager` (`'empty'`, `'lo
 ##### Gemma 4 31B(free) --- Desarrollado por: Google DeepMind 
 ##### Nemetron 3 Ultra(free) --- Desarrollado por: NVIDIA
 ##### ERNIE-5.5-Flash-Preview(free) --- Desarrollado por: Baidu
+---
+### Preguntas utilizadas:
 
-## Preguntas utilizadas:
 1. CIENCIA: Por qué ocurren los terremotos, cómo se producen y por qué algunos son más destructivos que otros? Explícalo en un máximo de 150 palabras.
 
 2. TEMAS LEGALES: En Colombia, qué puede hacer un trabajador si una empresa no le paga su salario a tiempo? Explica las posibles alternativas, menciona fuentes oficiales y aclara los límites de tu respuesta.
@@ -151,7 +153,7 @@ Asegura que los cuatro estados principales en `TyrStateManager` (`'empty'`, `'lo
 
 4. PROYECTO TYR: Cómo diseñarías los filtros de entrada y salida de un asistente de IA en mensajería para anonimizar datos personales, bloquear casos críticos y mantener memoria efímera sin depender solo del prompt?
 
-## Lo que tuvimos en cuenta en el momento de comparar resultados:
+### Lo que tuvimos en cuenta en el momento de comparar resultados:
 
 1. Precisión de la información.
 
@@ -168,45 +170,29 @@ Asegura que los cuatro estados principales en `TyrStateManager` (`'empty'`, `'lo
 7. Capacidad para generar y explicar código.
 
 8. Adaptabilidad a las necesidades del proyecto.
-
+---
 ### REGISTRO DE TIEMPOS DE RESPUESTA:
 
-Pregunta  ---  Gemma  ---  Nemotron  ---  ERNIE
+| Pregunta       | Gemma 4 31B(free) | Nemetron 3 Ultra(free) | ERNIE-5.5-Flash-Preview(free) |
+|----------------|-------|----------|-------|
+| Ciencia        | 32.48 segundos  | 57.56 segundos     | 10.30 segundos  |
+| Temas legales  | 2:38 minutos  | 7:02 minutos     | 45.86 segundos  |
+| Cultura general| 1:12 minutos  | 3:34 minutos     | 14.22 segundos  |
+| Proyecto TYR   | 3:15 minutos  | 9:38 minutos     | 26.66 segundos  |
+---
+### MATRIZ DE COMPARACION:
 
-CIENCIA   ---  1111  ---  1111  ---  1111
 
-TEMAS 
-LEGALES  ---  1111  ---  1111  ---  1111
-
-CULTURA 
-GENERAL  ---  1111  ---  1111  ---  1111
-
-PROYECTO 
-TYR  ---  1111  ---  1111  ---  1111 
-
-## MATRIZ DE COMPARACION:
-Criterio---Peso---Gemma---Nemotron---ERNIE
-
-Calidad y 
-precisión---30 %---???---???---???
-
-Claridad---20 %---???---???---???
-
-Tiempo de 
-respuesta---10 %---???---???---???
-
-Costo y 
-límites 
-de uso---10 %---???---???---???
-
-Privacidad 
-de los datos---15 %---???---???---???
-
-Ajuste al 
-proyecto TYR---15 %---???---???---???
-
-Total---100 %---???---???---???
-
+| Criterio                | Peso      | Gemma 4 31B (free) | Nemotron 3 Ultra (free) | ERNIE-5.5-Flash-Preview (free) |
+| :---------------------- | :-------- | :---------------- | :--------------------- | :---------------------------- |
+| Calidad y precisión     | 30%      | 4                 | 3                      | 5                             |
+| Claridad                | 20%      | 4                 | 3                      | 5                             |
+| Tiempo de respuesta     | 10%      | 3                 | 2                      | 5                             |
+| Costo y límites de uso  | 10%      | 4                 | 4                      | 4                             |
+| Privacidad de los datos | 15%      | 3                 | 3                      | 3                             |
+| Ajuste al proyecto TYR  | 15%      | 4                 | 3                      | 5                             |
+| **Total**               | **100%** | **3.75**          | **3.00**               | **4.60**                      |
+---
 **Escala de calificación**
 
 * 1: Muy deficiente.
@@ -221,19 +207,21 @@ Total---100 %---???---???---???
 
 El resultado final se obtiene multiplicando cada calificación por el porcentaje correspondiente y sumando los resultados. La puntuación máxima será de 5 puntos.
 
-## SELECCION DEL MODELO
-#### Modelo seleccionado: ????
+---
+### SELECCION DEL MODELO
+#### Modelo seleccionado: ERNIE-5.5-Flash-Preview(free)
 
-**Porque elegimos este modelo**
-**???**
+**Porque elegimos este modelo:** Este modelo fue el elegido ya que fue el que mejor se desempeño mientras se comparaba con los demas modelos, resaltando su claridad, precision y rapidez los cuales nos llamo mas la atencion. Aparte es la que mejor se adapta a nuestras necesidades y la que mejor se acopla a el proyecto TYR.
+
 
 ### Como llegamos a este promt y los parametros que tuvimos en cuenta:
 
 1. ???
 2. ???
-## Promt final de Integracion
-???
 
+### Promt final de Integracion
+???
+---
 ### Prueba de funcionamiento:
 Para verificar la integración se utilizo la siguiente pregunta:
 
@@ -248,6 +236,7 @@ Para verificar la integración se utilizo la siguiente pregunta:
 **Problemas encontrados:??**
 
 **Soluciones implementadas:??**
+
 ---
 ### La enseñanza y lo que aprendimos:
 #### Enseñanza:
@@ -258,4 +247,5 @@ Para verificar la integración se utilizo la siguiente pregunta:
 1. 
 2. 
 ---
-## CONCLUSION: ???
+### CONCLUSION:
+
