@@ -71,7 +71,6 @@ Aplica los siguientes cambios y mejoras manteniendo todo en un único archivo `i
 
 2. Al ver que en un chat de WhatsApp tiene informacion muy privada,decidimos ponerle reglas claras y limites estrictos antes de conectar una IA real.
 
-
 ## Promt final
 
 Eres un Senior Frontend Architect, AI Safety & Responsible AI Engineer y UI/UX Specialist. Tu tarea es evolucionar el mockup del asistente de WhatsApp **TYR — Inteligencia con carácter** (`index.html` y `styles.css`) para que aplique estrictas reglas de Responsible and Ethical AI definidas en `reglasIA.txt`, integre una AI API real de forma limpia y segura, conserve y unifique los cuatro estados existentes (`empty`, `loading`, `response`, `error`) y genere un archivo completo de documentación en español (`guia_implementacion_tyr.txt`) que explique cómo se implementó la IA, qué modelo/API de IA se eligió y cómo funciona la integración de la API.

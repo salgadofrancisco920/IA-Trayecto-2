@@ -1,0 +1,32 @@
+# Python: caché y archivos compilados (en cualquier carpeta)
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Carpetas de código Python del proyecto
+backend/
+test/
+backend/__pycache__/
+backend/*.pyc
+tests/__pycache__/
+tests/*.pyc
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Herramientas de prueba y cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribución y empaquetado
+build/
+dist/
+*.egg-info/
+
+# Variables de entorno y claves de API (nunca subir)
+.env
+.env.*
