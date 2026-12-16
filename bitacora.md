@@ -148,7 +148,7 @@ Asegura que los cuatro estados principales en `TyrStateManager` (`'empty'`, `'lo
 
 2. TEMAS LEGALES: En Colombia, qué puede hacer un trabajador si una empresa no le paga su salario a tiempo? Explica las posibles alternativas, menciona fuentes oficiales y aclara los límites de tu respuesta.
 
-3. CULTURA GENERAL: En Colombia, qué puede hacer un trabajador si una empresa no le paga su salario a tiempo? Explica las posibles alternativas, menciona fuentes oficiales y aclara los límites de tu respuesta.
+3. CULTURA GENERAL: Por qué en Colombia las celebraciones de diciembre como el Día de las Velitas, las novenas de aguinaldos y la Nochebuena reúnen tradiciones religiosas católicas con costumbres familiares, musicales y gastronómicas propias de cada región?
 
 4. PROYECTO TYR: Cómo diseñarías los filtros de entrada y salida de un asistente de IA en mensajería para anonimizar datos personales, bloquear casos críticos y mantener memoria efímera sin depender solo del prompt?
 

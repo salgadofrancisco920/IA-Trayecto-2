@@ -1,11 +1,14 @@
+
 <div align="center">
 
 ### Team Tier contributors
-* Jose Daniel Pabon Villanueva 
+* Jose Daniel Pabon Villanueva
 * Francisco Javier Salgado Hernandez
 * Diego Alejandro Agudelo Torres
 * Esnaider Andrey Muñoz Velez
+
 ---
+
 # ⚔️ TYR
 
 <img src="./assets/img/tyr-logo.png" alt="Logo oficial de TYR" width="180">
@@ -47,17 +50,20 @@ Desarrollar una experiencia de mensajería asistida por inteligencia artificial 
 ## 🧰 Tecnologías y herramientas
 
 ### Lenguajes y tecnologías
+
 - **HTML5:** estructura de la interfaz.
 - **CSS3:** estilos y presentación visual.
 - **Python:** tecnología indicada para el proyecto.
 
 ### Herramientas de inteligencia artificial
+
 - **ChatGPT:** apoyo en la generación y revisión de ideas.
 - **Gemini:** apoyo en la investigación y la exploración de soluciones.
 - **Claude:** apoyo en el desarrollo de la maquetación y la integración con IA.
 - **OpenCode:** apoyo en la generación de código del backend.
 
 ### Herramientas y plataformas
+
 - **Git:** control de versiones.
 - **GitHub Pages:** publicación y alojamiento del proyecto.
 
@@ -77,7 +83,7 @@ Desarrollar una experiencia de mensajería asistida por inteligencia artificial 
 ## 📁 Estructura del proyecto
 
 ```text
-Maquetacion-IA/
+IA-Trayecto-2/
 ├── assets/
 │   └── img/
 │       └── tyr-logo.png       # Logo oficial del proyecto
@@ -96,15 +102,26 @@ Maquetacion-IA/
 ## 🎨 Diseño y experiencia de usuario
 
 ### Identidad visual
+
 TYR utiliza una identidad visual inspirada en una estética tecnológica y minimalista.
 
 ### Paleta de colores
+
 | Color | Código HEX | Aplicación |
 |---|---|---|
-| Por definir | Por definir | Por definir |
+| Negro obsidiana | `#0B0E14` | Fondo base del asistente. |
+| Gris pizarra | `#131822` | Paneles y componentes secundarios. |
+| Titanio | `#8E9BAE` | Textos secundarios e iconografía. |
+| Plata | `#E2E8F0` | Textos principales. |
+| Cian eléctrico | `#00F0FF` | Elementos interactivos y efectos luminosos. |
+| Verde esmeralda | `#00E676` | Indicadores positivos. |
+| Ámbar | `#FFB020` | Advertencias. |
+| Rojo | `#FF4D4D` | Errores y alertas. |
 
 ### Tipografía
-Por definir.
+
+- **Cinzel:** utilizada en títulos y elementos de identidad visual, reforzando la inspiración mitológica del asistente.
+- **Sora:** utilizada en textos, botones y componentes de la interfaz, favoreciendo la legibilidad y la estética tecnológica.
 
 ### Estados de la interfaz
 
@@ -128,10 +145,31 @@ Por definir.
 | Event Listeners | Gestión de las interacciones del usuario. |
 
 ### Flujo de funcionamiento
-El flujo detallado de funcionamiento se encuentra pendiente de documentar.
+
+1. El usuario abre el asistente mediante la burbuja flotante.
+2. Introduce una solicitud o selecciona una acción rápida.
+3. El gestor de estados actualiza la interfaz al estado `loading`.
+4. Se aplican las validaciones y restricciones correspondientes.
+5. La solicitud se procesa mediante la simulación local o el servidor proxy, según la configuración disponible.
+6. El asistente organiza la información obtenida.
+7. La interfaz cambia al estado `response` y presenta los resultados.
+8. Si ocurre un fallo, se activa el estado `error`, permitiendo al usuario realizar un nuevo intento.
 
 ### Decisiones técnicas
-Pendiente de documentar.
+
+- **Variables CSS:** centralización de los colores para facilitar el mantenimiento y garantizar la consistencia visual.
+
+- **Gestión centralizada de estados:** utilización de `TyrStateManager` para administrar el comportamiento de la interfaz y el historial de conversación.
+
+- **Separación de responsabilidades:** organización de la estructura HTML, los estilos CSS y el servidor desarrollado en Python.
+
+- **Servidor proxy:** implementación de un servidor Python para gestionar la comunicación con servicios externos de inteligencia artificial.
+
+- **Protección de credenciales:** utilización de variables de entorno para evitar la exposición directa de las claves de acceso.
+
+- **Filtros de privacidad:** incorporación de mecanismos de protección de información personal y contenido sensible.
+
+- **Control de versiones:** utilización de Git y GitHub para gestionar los cambios y facilitar el trabajo colaborativo.
 
 ## 🛡️ Inteligencia artificial ética y responsable
 
@@ -148,6 +186,7 @@ El proyecto contempla los siguientes aspectos:
 ## 🤖 Evaluación de modelos de inteligencia artificial
 
 ### Modelos evaluados
+
 - Gemma 4 31B.
 - Nemotron 3 Ultra.
 - ERNIE-5.5-Flash-Preview.
@@ -156,7 +195,7 @@ El proyecto contempla los siguientes aspectos:
 
 | Criterio | Descripción | Ponderación |
 |---|---|---|
-| Por definir | Por definir | Por definir |
+| Pendiente de documentar | Pendiente de documentar | Pendiente de documentar |
 
 ### Matriz comparativa
 
@@ -171,6 +210,7 @@ El proyecto contempla los siguientes aspectos:
 **ERNIE-5.5-Flash-Preview**
 
 #### Justificación de la selección
+
 Pendiente de documentar.
 
 ## 🚀 Instalación y ejecución
@@ -210,55 +250,47 @@ Pendiente de documentar.
 
 | Prueba | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|
-| Por definir | Por definir | Por definir | Pendiente |
+| Ejecución de pruebas automatizadas | Verificar el cumplimiento del comportamiento esperado del sistema. | Pendiente de verificar | Pendiente |
+
+El proyecto cuenta con el archivo `tests/run_tests.py`, destinado a la ejecución de pruebas automatizadas. Los resultados obtenidos deberán documentarse una vez realizadas las pruebas correspondientes.
 
 ## 📊 Estado actual del proyecto
 
 Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 
-### Funcionalidades implementadas
 
-- [x] Diseño de la interfaz.
-- [x] Gestión de estados.
-- [x] Simulación de respuestas.
-- [x] Historial durante la sesión.
-- [x] Manejo de errores.
 
-### Funcionalidades pendientes
+### ⚠️ Limitaciones del proyecto
 
-- [ ] Integración con un modelo real de inteligencia artificial.
-- [ ] Completar la documentación de las funcionalidades pendientes.
-- [ ] Ampliar las pruebas y validaciones.
+---
+### 🔮 Próximas mejoras
 
-## ⚠️ Limitaciones del proyecto
-
-- Las respuestas del asistente son simuladas.
-- La integración con un modelo real de inteligencia artificial está pendiente.
-
-## 🔮 Próximas mejoras
-
-- Integrar un modelo real de inteligencia artificial.
-- Completar la documentación técnica.
-- Ampliar las pruebas y validaciones.
-- Desarrollar las funcionalidades pendientes.
-
-## 📅 Evolución del proyecto
+---
+### 📅 Evolución del proyecto
 
 ### Semana 1 — Diseño y prototipado
-- **Objetivo:** Pendiente de documentar.
-- **Actividades realizadas:** Pendiente de documentar.
-- **Resultados obtenidos:** Pendiente de documentar.
+
+- **Objetivo:** diseñar y desarrollar un prototipo de asistente de inteligencia artificial aplicado a un entorno de mensajería.
+
+- **Actividades realizadas:** distribución de responsabilidades, definición de la identidad visual, diseño de la colorimetría, elaboración y unificación de prompts, desarrollo de la maquetación e implementación de los estados de la interfaz.
+
+- **Resultados obtenidos:** desarrollo de un prototipo interactivo con una identidad visual propia y cuatro estados principales: inicial, cargando, respuesta y error.
 
 ### Semana 2 — Inteligencia artificial responsable
-- **Objetivo:** Pendiente de documentar.
-- **Actividades realizadas:** Pendiente de documentar.
-- **Resultados obtenidos:** Pendiente de documentar.
+
+- **Objetivo:** incorporar principios éticos, mecanismos de privacidad y restricciones de seguridad dentro del funcionamiento del asistente.
+
+- **Actividades realizadas:** implementación de restricciones éticas, incorporación de filtros de privacidad, desarrollo del servidor proxy en Python, incorporación de pruebas automatizadas y actualización de la documentación del proyecto.
+
+- **Resultados obtenidos:** incorporación de mecanismos iniciales de protección de información personal y una estructura preparada para establecer comunicación con servicios externos de inteligencia artificial.
 
 ### Semana 3 — Evaluación y selección de modelos
-- **Objetivo:** Pendiente de documentar.
-- **Actividades realizadas:** Pendiente de documentar.
-- **Resultados obtenidos:** Pendiente de documentar.
 
+- **Objetivo:** identificar un modelo de inteligencia artificial que se adapte a las necesidades funcionales, técnicas y éticas del asistente TYR.
+
+- **Actividades realizadas:** identificación de los modelos candidatos y selección de ERNIE-5.5-Flash-Preview como modelo para la evolución del proyecto. Los detalles del proceso de evaluación se encuentran pendientes de documentar.
+
+- **Resultados obtenidos:** selección de ERNIE-5.5-Flash-Preview. Los resultados cuantitativos de la evaluación comparativa y la validación de su integración se encuentran pendientes de documentar.
 
 ## 👨‍💻 Equipo de desarrollo
 
@@ -272,6 +304,7 @@ Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 | Esnaider Andrey Muñoz Velez | Documentador | Verificar que el trabajo cumpla con lo requerido en la documentación. | [@Lumine](https://github.com/Lumine) |
 
 ### 📧 Contacto de los integrantes
+
 - **José Daniel Pabón Villanueva:** danielpabon899@gmail.com
 - **Francisco Javier Salgado Hernández:** salgadofrancisco920@gmail.com
 - **Diego Alejandro Agudelo Torres:** alejandroagudelo761@gmail.com
@@ -287,7 +320,13 @@ Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 
 ## 📝 Conclusiones
 
-Pendiente de documentar.
+El desarrollo de TYR permitió aplicar conocimientos relacionados con el diseño de interfaces, desarrollo frontend, backend, ingeniería de prompts e inteligencia artificial responsable.
+
+Mediante el trabajo colaborativo, Team Tier desarrolló un prototipo de asistente con una identidad visual propia, gestión de estados y mecanismos orientados a la protección de información personal.
+
+El proyecto permitió comprender la importancia de establecer restricciones éticas, proteger los datos del usuario y mantener la supervisión humana durante el uso de herramientas de inteligencia artificial.
+
+TYR representa una base para continuar desarrollando soluciones tecnológicas que prioricen la seguridad, la innovación y la experiencia del usuario.
 
 ---
 
