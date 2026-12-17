@@ -17,7 +17,6 @@
 
 **Asistente de inteligencia artificial para una experiencia de mensajería inteligente.**
 
-<!-- Badges de tecnologías -->
 <p>
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
@@ -26,7 +25,6 @@
   <img src="https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white" alt="GitHub Pages">
 </p>
 
-<!-- Badges de herramientas de IA -->
 <p>
   <img src="https://img.shields.io/badge/IA-7C3AED?style=for-the-badge" alt="IA">
   <img src="https://img.shields.io/badge/ChatGPT-74AA9C?style=for-the-badge&logo=openai&logoColor=white" alt="ChatGPT">
@@ -88,6 +86,8 @@ IA-Trayecto-2/
 │   └── img/
 │       └── tyr-logo.png       # Logo oficial del proyecto
 ├── backend/
+    └── __pycache__/
+          └── server.cpython-314.pyc
 │   └── server.py              # Servidor proxy en Python
 ├── css/
 │   └── styles.css             # Estilos de la interfaz
@@ -183,36 +183,6 @@ El proyecto contempla los siguientes aspectos:
 - **Tratamiento de situaciones de alto impacto.**
 - **Supervisión humana.**
 
-## 🤖 Evaluación de modelos de inteligencia artificial
-
-### Modelos evaluados
-
-- Gemma 4 31B.
-- Nemotron 3 Ultra.
-- ERNIE-5.5-Flash-Preview.
-
-### Criterios de evaluación
-
-| Criterio | Descripción | Ponderación |
-|---|---|---|
-| Pendiente de documentar | Pendiente de documentar | Pendiente de documentar |
-
-### Matriz comparativa
-
-| Modelo | Puntuación | Observaciones |
-|---|---:|---|
-| Gemma 4 31B | Pendiente | Pendiente |
-| Nemotron 3 Ultra | Pendiente | Pendiente |
-| ERNIE-5.5-Flash-Preview | Pendiente | Pendiente |
-
-### Modelo seleccionado
-
-**ERNIE-5.5-Flash-Preview**
-
-#### Justificación de la selección
-
-Pendiente de documentar.
-
 ## 🚀 Instalación y ejecución
 
 ### Requisitos previos
@@ -258,16 +228,6 @@ El proyecto cuenta con el archivo `tests/run_tests.py`, destinado a la ejecució
 
 Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 
-
-
-### ⚠️ Limitaciones del proyecto
-
----
-### 🔮 Próximas mejoras
-
----
-### 📅 Evolución del proyecto
-
 ### Semana 1 — Diseño y prototipado
 
 - **Objetivo:** diseñar y desarrollar un prototipo de asistente de inteligencia artificial aplicado a un entorno de mensajería.
@@ -283,14 +243,6 @@ Actualmente, TYR funciona como un prototipo con respuestas simuladas.
 - **Actividades realizadas:** implementación de restricciones éticas, incorporación de filtros de privacidad, desarrollo del servidor proxy en Python, incorporación de pruebas automatizadas y actualización de la documentación del proyecto.
 
 - **Resultados obtenidos:** incorporación de mecanismos iniciales de protección de información personal y una estructura preparada para establecer comunicación con servicios externos de inteligencia artificial.
-
-### Semana 3 — Evaluación y selección de modelos
-
-- **Objetivo:** identificar un modelo de inteligencia artificial que se adapte a las necesidades funcionales, técnicas y éticas del asistente TYR.
-
-- **Actividades realizadas:** identificación de los modelos candidatos y selección de ERNIE-5.5-Flash-Preview como modelo para la evolución del proyecto. Los detalles del proceso de evaluación se encuentran pendientes de documentar.
-
-- **Resultados obtenidos:** selección de ERNIE-5.5-Flash-Preview. Los resultados cuantitativos de la evaluación comparativa y la validación de su integración se encuentran pendientes de documentar.
 
 ## 👨‍💻 Equipo de desarrollo
 
