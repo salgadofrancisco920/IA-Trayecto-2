@@ -1,7 +1,7 @@
 # Estructura y evolucion paso a paso del asistente de IA.
 
 ### Objetivo del Taller:
-11111111
+Diseñar y desarrollar TYR — Inteligencia con carácter, un prototipo de asistente de IA para WhatsApp Web que nos permita resumir conversaciones y generar sugerencias de respuesta. Buscamos aplicar lo aprendido sobre la creación de prompts, la maquetación de interfaces y el uso responsable de la IA, teniendo en cuenta la privacidad de los usuarios y los límites que debe tener nuestro asistente.
 
 ---
 ## SEMANA 1
@@ -15,8 +15,17 @@
 2. **Luego hicimos una seleccion para ver que conceptos sobraran o estaban repetidos asi llegamos a la estructura final del promt puliendo pequeños detalles**
 
 3. **Con ayuda de Gemini implementamos el conocimiento del trayecto 1 el cual era pedirle a una IA que nos hiciera un promt final para luego mandarselo a otra IA, esta nos dio el siguiente promt el cual fue ejecutado en Claude y posteriormente Claude devolvio el promt realizado en dos archivos los cuales fueron "HTML" y "CSS"**
+4. **Con la maquetación obtenida se organizaron los cuatro estados principales del asistente:**
+   - **Vacío:** muestra el saludo inicial, el aviso de uso responsable de IA y las sugerencias rápidas.
+   - **Cargando:** muestra una animación mientras se procesa la solicitud.
+   - **Respuesta:** muestra el resumen de la conversación, las fuentes y las opciones para cambiar el tono de la respuesta.
+   - **Error:** informa cuando algo falla y permite volver a intentar la solicitud.
+
+5. **También se incorporó una barra de pruebas para cambiar entre los estados y un gestor llamado `TyrStateManager` para mantenerlos organizados y facilitar futuras implementaciones.**
+
 ## Promt final
 
+```xml
 <role>
 Actúa como un Arquitecto Frontend Senior y Diseñador UI/UX especializado en interfaces conversacionales escalables, diseño modular y asistentes de IA. Tu tarea es evolucionar una maquetación HTML/CSS/JS autocontenida existente sin romper su identidad visual ni su base de código.
 </role>
@@ -54,6 +63,7 @@ Aplica los siguientes cambios y mejoras manteniendo todo en un único archivo `i
 1. **Resumen de cambios y arquitectura escalable:** Explica brevemente cómo quedan unificados los estados, cómo funciona el toggle para mostrar/ocultar estados, cómo se manejan las transiciones desde carga a respuesta/error y dónde enchufar el futuro agente de IA.
 2. **Archivo `index.html` completo:** El código HTML + CSS + JS listo para guardar y abrir en el navegador.
 </output_format>
+```
 ---
 ### La enseñanza y lo que aprendimos:
 #### Enseñanza:
@@ -71,8 +81,15 @@ Aplica los siguientes cambios y mejoras manteniendo todo en un único archivo `i
 
 2. Al ver que en un chat de WhatsApp tiene informacion muy privada,decidimos ponerle reglas claras y limites estrictos antes de conectar una IA real.
 
+3. Definimos como equipo las restricciones que debía tener TYR, no solo para proteger los datos personales sino también para saber en qué situaciones la IA no debía intervenir.
+
+4. Para llevar estas reglas al código, José Daniel trabajó con Claude en los filtros de entrada y salida y con OpenCode en la integración del backend en Python (`backend/server.py`). Esto permitió separar la conexión con la API de la interfaz y evitar exponer las claves en el navegador.
+
+5. Se dejó un modo de simulación local para que la interfaz pudiera seguir funcionando cuando no hubiera una clave de API disponible, sin dejar de aplicar los bloqueos de seguridad.
+
 ## Promt final
 
+```text
 Eres un Senior Frontend Architect, AI Safety & Responsible AI Engineer y UI/UX Specialist. Tu tarea es evolucionar el mockup del asistente de WhatsApp **TYR — Inteligencia con carácter** (`index.html` y `styles.css`) para que aplique estrictas reglas de Responsible and Ethical AI definidas en `reglasIA.txt`, integre una AI API real de forma limpia y segura, conserve y unifique los cuatro estados existentes (`empty`, `loading`, `response`, `error`) y genere un archivo completo de documentación en español (`guia_implementacion_tyr.txt`) que explique cómo se implementó la IA, qué modelo/API de IA se eligió y cómo funciona la integración de la API.
 
 1. CONSERVACIÓN DEL PROYECTO BASE E IDENTIDAD VISUAL
@@ -121,6 +138,7 @@ Asegura que los cuatro estados principales en `TyrStateManager` (`'empty'`, `'lo
   - Cómo se implementaron la IA y todas las reglas éticas/responsables (`reglasIA.txt`) en el proyecto.
   - Qué modelo y API de IA se eligieron y por qué resultan convenientes para este proyecto.
   - Instrucciones paso a paso sobre cómo configurar, conectar, probar y desplegar de forma segura la API (incluyendo por qué en producción las API keys deben pasar por un proxy de backend y cómo se mantiene la memoria efímera).
+```
 ---
 ### La enseñanza y lo que aprendimos:
    #### Enseñanza:
@@ -134,5 +152,89 @@ Asegura que los cuatro estados principales en `TyrStateManager` (`'empty'`, `'lo
 
 1. No es suficiente con pedirle un comportamiento adecuado a el modelo, es muy importante darle unos filtros previos para garantizar privacidad real frente a datos sensibles.
 ---
+### Reglas escritas a mano por el equipo de trabajo
+
+Estas fueron las reglas que definimos como equipo antes de llevarlas al prompt y al código.
+
+```
+RESTRICCIONES
+
+no puedes leer nombres 
+no puedes leer Cedulas
+no puedes leer Correos Electronicos
+no puedes abrir links sin permiso
+no puedes leer Codigos QR sin permiso
+no puedes leer ni escanear Codigos de Barra
+no puedes hacer puntuacion social
+no puede hacer vigilancia Biometrica, ni acceder a la camara
+no puede acceder ni manipular contenido intimo y sensible
+no puedes abrir sin pedir permisos archivos de audio, pdf, etc
+no puedes interpretar sentimientos 
+no puede inventar datos
+no puede tomar datos personales para enseñarse a si misma
+
+
+ALTO IMPACTO
+- Cuando una institucion certificada de salud y verificada a nivel empresarial envie un mensaje, informa automaticamente al usuario y la IA no puede intervenir en ese chat
+
+- Bloqueo total en chats con alertas legales, bancarias o de emergencia: Si se detectan mensajes oficiales verificados de entidades financieras, autoridades o situaciones de riesgo vital, el bot notifica al usuario y se abstiene de resumir o sugerir acciones.
+
+Memoria efímera por sesión/ventana de resumen: Los mensajes resumidos se procesan para generar la síntesis y no se retienen como base de entrenamiento ni perfil de usuario, garantizando que nada quede guardado para "enseñarse" a sí misma.
+
+```
+
+---
+## ACTUALIZACION DEL PROYECTO
+#### Integración del modelo de IA, logo oficial y mejoras de la interfaz.
+
+### Cambios que se realizaron y lo que se tuvo en cuenta:
+
+1. En el proyecto se cambió la configuración del modelo para utilizar ERNIE-5.5-Flash-Preview (free) por medio de OpenRouter, dejando la compatibilidad con Anthropic. Se mantuvieron las reglas éticas y los filtros que ya se habían implementado.
+
+2. Se ajustó el backend para organizar la respuesta del modelo y comprobar que el resumen llegara en formato JSON. También se agregó información sobre el proveedor, el modelo y si existe una clave configurada, sin mostrar la clave.
+
+3. Se implementó el logo oficial de TYR en la burbuja y en la cabecera del asistente. A partir del logo se actualizaron los colores de la interfaz: azul (#04B2E0), azul profundo (#096CCD), teal (#02CDAC), verde (#67D45A), plata (#E8E8E8) y acero (#787888).
+
+4. Se agregó un indicador para diferenciar cuando una respuesta viene del modelo y cuando viene del modo de simulación. Los bloqueos por contenido íntimo o de alto impacto no se reemplazan por respuestas simuladas.
+
+5. Se mejoró la adaptación a diferentes tamaños de pantalla. En dispositivos móviles el panel ocupa todo el ancho desde la parte inferior y se oculta la maqueta del chat de fondo.
+
+### Archivos en los que se realizaron cambios:
+
+- `backend/server.py`
+- `index.html`
+- `css/styles.css`
+- `assets/img/tyr-logo.png`
+- `tests/run_tests.py`
+- `README.md`
+
+### Pruebas y resultados del proyecto:
+
+Según las verificaciones registradas por José Daniel, se probó el backend con un proveedor simulado en localhost, comprobando las respuestas válidas, el saneamiento de datos, el bloqueo legal (409), las respuestas sin JSON (502), las claves inválidas (401) y la falta de clave (503).
+
+De las 25 pruebas registradas, 23 fueron satisfactorias. Las otras dos quedaron pendientes por la falta de la guía en español y porque Selenium no estaba instalado en el entorno de pruebas.
+
+### Lo que quedó pendiente según las verificaciones del equipo:
+
+1. Comprobar la conexión real con OpenRouter utilizando una clave válida, ya que no se pudo verificar sin conexión a internet.
+2. Ejecutar la prueba del navegador con Selenium.
+3. Agregar el archivo `guia_implementacion_tyr.txt` solicitado en la semana 2.
+4. Revisar la interfaz en un dispositivo móvil real.
+
+### La enseñanza y lo que aprendimos:
+#### Enseñanza:
+
+1. Tener una base organizada nos permite cambiar el modelo de IA y mejorar la parte visual sin tener que comenzar todo el proyecto desde cero.
+
+#### Lo que aprendimos:
+
+1. Es importante diferenciar una respuesta simulada de una respuesta real y no dar por hecho que una integración funciona hasta realizar las pruebas correspondientes.
+
+---
 ### CONCLUSION:
+
+Durante el desarrollo de TYR pudimos aplicar los conocimientos que adquirimos en el trayecto 1 y seguir mejorando nuestra forma de trabajar con la inteligencia artificial. Comenzamos con una idea que construimos entre todos los integrantes de la célula, luego pasamos a una maquetación con cuatro estados y finalmente avanzamos en la integración de un modelo de IA con reglas de privacidad y seguridad.
+
+Este proyecto nos permitió entender que utilizar una IA no es solamente darle un prompt y esperar una respuesta, también es saber qué queremos conseguir, cómo vamos a proteger los datos de las personas y cuáles son los límites que debemos establecer. La organización del trabajo en equipo nos ayudó a tener una base sobre la cual podemos seguir trabajando y realizando mejoras, teniendo en cuenta las pruebas que aún quedan pendientes.
+
 

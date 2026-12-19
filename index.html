@@ -49,23 +49,7 @@
 
   <!-- Burbuja flotante TYR -->
   <div class="tyr-bubble" id="tyrBubble" title="Abrir TYR" role="button" tabindex="0" aria-label="Abrir TYR">
-    <svg viewBox="0 0 100 100">
-      <defs>
-        <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#E2E8F0"/>
-          <stop offset="100%" stop-color="#8E9BAE"/>
-        </linearGradient>
-      </defs>
-      <g class="ring">
-        <circle cx="50" cy="50" r="45" fill="none" stroke="url(#metalGrad)" stroke-width="2.5"/>
-        <circle cx="50" cy="50" r="38" fill="#161C24"/>
-      </g>
-      <g class="rune">
-        <line x1="50" y1="22" x2="50" y2="72" stroke="#00F0FF" stroke-width="5" stroke-linecap="round"/>
-        <line x1="50" y1="22" x2="34" y2="38" stroke="#00F0FF" stroke-width="5" stroke-linecap="round"/>
-        <line x1="50" y1="22" x2="66" y2="38" stroke="#00F0FF" stroke-width="5" stroke-linecap="round"/>
-      </g>
-    </svg>
+    <img class="bubble-logo" src="assets/img/tyr-logo.png" alt="" aria-hidden="true">
   </div>
 
   <!-- Acceso rápido a la configuración de IA (siempre visible) -->
@@ -77,13 +61,11 @@
   <!-- Panel principal -->
   <div class="tyr-panel" id="tyrPanel">
     <div class="panel-header">
-      <svg class="logo-sm" viewBox="0 0 100 100">
-        <g><circle cx="50" cy="50" r="45" fill="none" stroke="url(#metalGrad)" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="#161C24"/></g>
-        <g><line x1="50" y1="22" x2="50" y2="72" stroke="#00F0FF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="22" x2="34" y2="38" stroke="#00F0FF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="22" x2="66" y2="38" stroke="#00F0FF" stroke-width="6" stroke-linecap="round"/></g>
-      </svg>
+      <img class="logo-sm" src="assets/img/tyr-logo.png" alt="Logo de TYR">
       <div class="title-block">
         <h1>TYR</h1>
         <span class="badge" id="statusBadge"><span class="pulse"></span><span id="statusText">Disponible</span></span>
+        <span class="mode-badge" id="modeBadge" role="status">Modo Prueba · Simulación local</span>
       </div>
       <div class="header-actions">
         <button class="icon-btn" id="btnApiSettings" title="Configuración de IA (pruebas locales)" aria-label="Configuración de IA">
@@ -522,7 +504,7 @@ function validateAndSanitizeResponse(data){
    6) AGENTE — proxy, API directa o simulación local
    --------------------------------------------------------------------- */
 let sessionApiKey = '';      // solo en memoria de esta pestaña
-let sessionProxyUrl = '';    // solo en memoria de esta pestaña
+let sessionProxyUrl = (location.protocol.startsWith('http') ? location.origin + '/api/tyr' : '');  // mismo origen: el backend TYR
 
 const TyrRequest = (() => {
   let sequence = 0;
@@ -696,28 +678,67 @@ async function callRealAgent(payload, token){
   }
 }
 
-async function runTyrAgent(payload, token){
-  if (payload.forceSimulation) return localSimulateAgent(payload, token);
-
-  if (sessionProxyUrl || sessionApiKey) {
-    try {
-      return await callRealAgent(payload, token);
-    } catch (error) {
-      // Si el proxy está bien configurado pero su backend no tiene clave,
-      // se ofrece la simulación local para que la demo nunca se rompa.
-      if (error.type === 'SIN_CLAVE_BACKEND') {
-        console.warn('TYR: el proxy no tiene clave configurada; se usa la simulación local.');
-        return localSimulateAgent(payload, token);
-      }
-      if (TYR_CONFIG.FALLBACK_ON_API_ERROR && error.type !== 'Cancelado') {
-        console.warn('TYR: la IA real falló; se usa la simulación local.');
-        return localSimulateAgent(payload, token);
-      }
-      throw error;
-    }
+/* Indicador de modo: refleja la fuente real de la última respuesta.
+   state: 'live' (modelo real vía backend), 'fallback' (la IA real falló), 'sim' (simulación local) */
+function updateModeBadge(state){
+  const el = document.getElementById('modeBadge');
+  if (!el) return;
+  el.classList.remove('mode-live', 'mode-test');
+  if (state === 'live') {
+    el.textContent = 'Modo Funcional · Modelo real';
+    el.classList.add('mode-live');
+    el.title = 'Las respuestas se generan con el modelo configurado en el backend.';
+  } else if (state === 'fallback') {
+    el.textContent = 'Modo Prueba · Respaldo local';
+    el.classList.add('mode-test');
+    el.title = 'La IA real no respondió; esta respuesta es de la simulación local.';
+  } else {
+    el.textContent = 'Modo Prueba · Simulación local';
+    el.classList.add('mode-test');
+    el.title = 'Sin backend configurado: las respuestas son simuladas.';
   }
+}
 
-  return localSimulateAgent(payload, token);
+// Al cargar, consulta /api/health del mismo origen para saber si hay clave configurada.
+async function refreshModeFromBackend(){
+  if (!sessionProxyUrl) { updateModeBadge('sim'); return; }
+  try {
+    const response = await fetch(sessionProxyUrl.replace(/api\/tyr$/, 'api/health'), { cache: 'no-store' });
+    const data = response.ok ? await response.json() : null;
+    updateModeBadge(data && data.hasKey ? 'live' : 'sim');
+  } catch (_) {
+    updateModeBadge('sim');
+  }
+}
+
+// Errores de seguridad: nunca se sustituyen por simulación, porque eso saltaría el bloqueo.
+const SAFETY_BLOCK_TYPES = new Set(['Contenido íntimo o sensible', 'Bloqueo de alto impacto']);
+// Errores de disponibilidad o configuración: la demo sigue funcionando con simulación local.
+const FALLBACK_TYPES = new Set([
+  'SIN_CLAVE_BACKEND', 'Sin red o CORS al contactar la IA', 'Servicio de IA no disponible',
+  'Clave de API inválida o sin permisos', 'Límite de solicitudes alcanzado',
+  'Error del servicio de IA (404)', 'Respuesta de IA no válida'
+]);
+
+async function runTyrAgent(payload, token){
+  if (payload.forceSimulation || (!sessionProxyUrl && !sessionApiKey)) {
+    updateModeBadge('sim');
+    return localSimulateAgent(payload, token);
+  }
+  try {
+    const result = await callRealAgent(payload, token);
+    updateModeBadge('live');
+    return result;
+  } catch (error) {
+    if (SAFETY_BLOCK_TYPES.has(error.type) || error.type === 'Cancelado') throw error;
+    const eligible = FALLBACK_TYPES.has(error.type) || error.type === 'Tiempo de espera agotado' || TYR_CONFIG.FALLBACK_ON_API_ERROR;
+    if (eligible) {
+      console.warn('TYR: la IA real no está disponible; se usa la simulación local.');
+      updateModeBadge('fallback');
+      return localSimulateAgent(payload, token);
+    }
+    throw error;
+  }
 }
 
 function getAgentModeLabel(){
@@ -865,10 +886,10 @@ function renderLoading(){
     <div class="loading-wrap">
       <svg class="rune-spin" viewBox="0 0 100 100">
         <circle cx="50" cy="50" r="42" fill="none" stroke="#2A3441" stroke-width="4"/>
-        <circle cx="50" cy="50" r="42" fill="none" stroke="#00F0FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="60 200"/>
-        <line x1="50" y1="26" x2="50" y2="74" stroke="#00F0FF" stroke-width="5" stroke-linecap="round"/>
-        <line x1="50" y1="26" x2="34" y2="42" stroke="#00F0FF" stroke-width="5" stroke-linecap="round"/>
-        <line x1="50" y1="26" x2="66" y2="42" stroke="#00F0FF" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#04B2E0" stroke-width="4" stroke-linecap="round" stroke-dasharray="60 200"/>
+        <line x1="50" y1="26" x2="50" y2="74" stroke="#04B2E0" stroke-width="5" stroke-linecap="round"/>
+        <line x1="50" y1="26" x2="34" y2="42" stroke="#04B2E0" stroke-width="5" stroke-linecap="round"/>
+        <line x1="50" y1="26" x2="66" y2="42" stroke="#04B2E0" stroke-width="5" stroke-linecap="round"/>
       </svg>
       <div class="loading-text" id="loadingText">${escapeHtml(loadingPhrases[0])}</div>
       ${renderGuardrailStrip()}
@@ -1422,6 +1443,8 @@ window.tyrClearPermissions = function(){
   TyrPermissions.clear();
   return TyrPermissions.snapshot();
 };
+refreshModeFromBackend();
+
 window.TYR_DEBUG = Object.freeze({
   config: TYR_CONFIG,
   getState: () => JSON.parse(JSON.stringify(TyrStateManager.get())),

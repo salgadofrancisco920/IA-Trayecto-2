@@ -99,6 +99,36 @@ def test_backend_module() -> None:
     record(module.INTIMATE_RE.search("contenido íntimo y sexual") is not None, "Backend detección de contenido íntimo")
 
 
+def test_provider_and_normalization() -> None:
+    module = load_backend_module()
+
+    text = '<think>razonando</think>\n```json\n{"summary": {"tema": "a"}}\n```'
+    record(module.extract_json_object(text) == {"summary": {"tema": "a"}},
+           "Backend normaliza JSON con razonamiento y cercas Markdown")
+    record(module.extract_json_object("No puedo ayudar con eso.") is None,
+           "Backend rechaza una respuesta del modelo sin JSON")
+    record(module.is_valid_summary({"summary": {}}) and not module.is_valid_summary({"tema": "x"}),
+           "Backend valida la forma del resumen")
+
+    keys = ["TYR_PROVIDER", "ERNIE_API_KEY", "OPENROUTER_API_KEY", "ANTHROPIC_API_KEY"]
+    saved = {k: os.environ.get(k) for k in keys}
+    try:
+        for k in keys:
+            os.environ.pop(k, None)
+        record(module.resolve_provider()["provider"] == "ernie", "Proveedor por defecto: ERNIE")
+        os.environ["ANTHROPIC_API_KEY"] = "x"
+        record(module.resolve_provider()["provider"] == "anthropic",
+               "Compatibilidad: sin clave de ERNIE se mantiene Anthropic")
+        os.environ["ERNIE_API_KEY"] = "y"
+        record(module.resolve_provider()["provider"] == "ernie", "Con clave de ERNIE gana ERNIE")
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 def test_backend_http() -> None:
     status, body = http_json("GET", BASE_URL + "api/health")
     record(status == 200 and body.get("ok") is True, "Backend /api/health", str(body))
@@ -134,7 +164,12 @@ def test_backend_http() -> None:
 def test_static_files() -> None:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
-    guide = (ROOT / "guia_implementacion_tyr.txt").read_text(encoding="utf-8")
+    guide_path = ROOT / "guia_implementacion_tyr.txt"
+    if not guide_path.exists():
+        record(False, "Guía en español del proyecto", "falta guia_implementacion_tyr.txt (pendiente de la Semana 2)")
+        guide = ""
+    else:
+        guide = guide_path.read_text(encoding="utf-8")
 
     required_html = [
         "TyrStateManager",
@@ -154,16 +189,20 @@ def test_static_files() -> None:
         "TyrTimers",
         "escapeHtml",
         "claude-sonnet-5-5",
+        "updateModeBadge",
+        "modeBadge",
+        "tyr-logo.png",
     ]
     missing = [item for item in required_html if item not in html]
     record(not missing, "index.html contiene las capas y funciones requeridas", f"faltan: {missing}" if missing else "")
 
-    required_css = ["guardrail-strip", "pause-banner", "blocked-banner", "summary-detail", "api-settings"]
+    required_css = ["guardrail-strip", "pause-banner", "blocked-banner", "summary-detail", "api-settings", "mode-badge", "--logo-blue", "@media"]
     missing_css = [item for item in required_css if item not in css]
     record(not missing_css, "styles.css contiene estilos nuevos", f"faltan: {missing_css}" if missing_css else "")
 
-    record("Claude Sonnet 5.5" in guide and "backend/server.py" in guide and "reglasIA.txt" in guide,
-           "Guía en español contiene modelo, API y reglas")
+    if guide:
+        record("backend/server.py" in guide and "reglasIA.txt" in guide and "ERNIE" in guide,
+               "Guía en español contiene modelo, API y reglas")
 
 
 MOCK_PROXY_PORT = int(os.environ.get("TYR_MOCK_PROXY_PORT", "8793"))
@@ -496,10 +535,13 @@ def main() -> int:
 
     test_static_files()
     test_backend_module()
+    test_provider_and_normalization()
 
     env = os.environ.copy()
     env["TYR_PORT"] = str(TEST_PORT)
     env.pop("ANTHROPIC_API_KEY", None)
+    env.pop("ERNIE_API_KEY", None)
+    env.pop("OPENROUTER_API_KEY", None)
     process = subprocess.Popen(
         [sys.executable, str(BACKEND)],
         cwd=str(ROOT),
